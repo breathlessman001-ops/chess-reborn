@@ -1,0 +1,1 @@
+{"name":"chess-reborn","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=22"},"dependencies":{"ws":"^8.18.0","@supabase/supabase-js":"^2.45.4"}}
