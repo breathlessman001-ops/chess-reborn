@@ -4,7 +4,8 @@ if(!url||!anon||!secret)throw new Error('Set SUPABASE_URL, SUPABASE_ANON_KEY and
 const db=createClient(url,secret,{auth:{persistSession:false}});
 const L=lobby({record:async m=>{const{error}=await db.rpc('record_match',{p_gold:m.gold,p_crimson:m.crimson,p_winner:m.winner,p_reason:m.reason,p_plies:m.plies});if(error)throw error}});
 const server=http.createServer((q,s)=>{
- if(q.url==='/config.js'){s.setHeader('content-type','text/javascript');return s.end('window.CFG='+JSON.stringify({url,anon}))}
+ const missing=['SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY'].filter(k=>!process.env[k]);
+if(missing.length)throw new Error('Missing: '+missing.join(', ')+' | Supabase names seen: '+JSON.stringify(Object.keys(process.env).filter(k=>/supa/i.test(k))));
  s.setHeader('content-type','text/html; charset=utf-8');s.end(fs.readFileSync(__dirname+'/public/index.html'))});
 const wss=new WebSocketServer({server,maxPayload:2048});
 wss.on('connection',ws=>{let conn,busy=false,count=0;const reset=setInterval(()=>count=0,1000);ws.alive=true;ws.on('pong',()=>ws.alive=true);
